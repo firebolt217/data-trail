@@ -177,6 +177,16 @@ ul{margin:0;padding-left:20px;display:grid;gap:6px}
 @media(max-width:700px){.keeps>div{grid-template-columns:minmax(0,1fr)}}
 .keeps h4{font-size:17px}
 .empty{border:1.5px dashed var(--line);border-radius:14px;padding:28px;display:grid;gap:8px}
+.h3{font-size:22px;margin-bottom:8px}
+.hlist{display:grid;gap:10px}
+.hrow{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:start}
+.hrow h4{font-size:18px}
+.exs{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;font-weight:600;font-size:14px;text-align:left}
+.chipb .cn{color:var(--mute)}
+details.files>summary{font-size:22px;font-weight:700}
+@media(max-width:600px){.hrow{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
 @media(max-width:600px){table{font-size:14px}}
 </style>
@@ -299,7 +309,7 @@ let STORE_OK=true;
 function load(){try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&d.v===2&&d.biz&&d.me)return d}}catch(e){STORE_OK=false}return null}
 let S=load()||{v:2,biz:seedBiz(),me:seedMe()};
 let B=S.biz, M=S.me;
-const U={f:{q:'',o:'',v:'',d:''},ex:{},draft:null,editing:null,bErr:'',note:'',sentBiz:null,confirm:null,ct:0,reply:null,openQ:{},flash:null,qErr:null,noSave:false,wiped:false};
+const U={f:{q:'',o:'',v:'',d:''},f2:{q:'',v:'',g:'',a:'',d:''},exEl:{},byFile:false,ex:{},draft:null,editing:null,bErr:'',note:'',sentBiz:null,confirm:null,ct:0,reply:null,openQ:{},flash:null,qErr:null,noSave:false,wiped:false};
 function save(){if(U.noSave)return;try{const p=M.profile;const me={...M,profile:p.remember?p:{name:'',email:'',user:'',remember:false}};localStorage.setItem(KEY,JSON.stringify({v:2,biz:B,me}))}catch(e){STORE_OK=false}}
 
 const cust=id=>B.C.find(c=>c.id===id);
@@ -487,7 +497,7 @@ const CAT={
  profile:{n:"Profile and account details",o:"Provided",v:"Medium",d:"you",why:"You typed this in when you signed up or edited your profile.",how:"Edit or remove it in your profile settings. It is fully removed when you delete the account."},
  posts:{n:"Posts, photos and videos",o:"Provided",v:"Medium",d:"you",why:"You shared these yourself.",how:"Delete them one by one or in bulk from your activity page. Copies other people saved or reshared stay with them."},
  msg:{n:"Messages",o:"Provided",v:"High",d:"partly",why:"Deleting removes your copy only. The people you talked to keep theirs.",how:"Delete chats in the app. Ask the other person to delete their copy if it matters."},
- contacts:{n:"Contacts you uploaded",o:"Provided",v:"High",d:"you",why:"Your phone's address book, synced to the company. It is data about other people too.",how:"Turn off contact syncing, then delete uploaded contacts in settings."},
+ contacts:{n:"Contacts you uploaded",o:"Provided",v:"Medium",d:"you",why:"Your phone's address book, synced to the company. It is data about other people too.",how:"Turn off contact syncing, then delete uploaded contacts in settings."},
  likes:{n:"Likes, comments and saves",o:"Provided",v:"Low",d:"you",why:"Actions you chose to take.",how:"Unlike, delete comments and unsave items from your activity page."},
  conn:{n:"Followers and connections",o:"Provided",v:"Low",d:"you",why:"Who you follow and who follows you.",how:"Remove followers or unfollow accounts. Other people keep their own lists."},
  search:{n:"Search history",o:"Observed",v:"Medium",d:"you",why:"Recorded every time you searched.",how:"Clear search history in settings. Some services let you pause it."},
@@ -496,21 +506,209 @@ const CAT={
  adsseen:{n:"Ads you saw and clicked",o:"Observed",v:"Low",d:"hard",why:"Ad records are kept to bill advertisers and measure ads.",how:"You usually cannot delete these one by one. Ask in a deletion request, or delete the account."},
  loc:{n:"Location history",o:"Observed",v:"High",d:"you",why:"Recorded from your phone's location or your IP address.",how:"Delete location history and turn off location access for the app."},
  login:{n:"Logins, devices and IP addresses",o:"Observed",v:"Medium",d:"hard",why:"Kept to protect your account and catch fraud.",how:"Usually kept until you delete the account, then removed after a holding period. A request can ask how long."},
- buy:{n:"Shopping and payments",o:"Provided",v:"High",d:"request",why:"Tax and fraud rules make companies keep some payment records for years.",how:"Send a deletion request. Expect them to keep invoices and tell you why."},
- voice:{n:"Voice recordings",o:"Observed",v:"High",d:"you",why:"Audio saved when you used voice features.",how:"Delete recordings in settings and turn off saving."},
+ buy:{n:"Shopping and payments",o:"Provided",v:"Medium",d:"request",why:"Tax and fraud rules make companies keep some payment records for years.",how:"Send a deletion request. Expect them to keep invoices and tell you why."},
+ voice:{n:"Voice recordings",o:"Observed",v:"Medium",d:"you",why:"Audio saved when you used voice features.",how:"Delete recordings in settings and turn off saving."},
  health:{n:"Health and fitness",o:"Observed",v:"High",d:"you",why:"Recorded by fitness features or devices.",how:"Delete it in the app's health or fitness settings."},
  mail:{n:"Emails",o:"Provided",v:"High",d:"you",why:"Messages you sent and received.",how:"Delete emails and empty the trash. Backups clear after a delay."},
  cal:{n:"Calendar",o:"Provided",v:"Medium",d:"you",why:"Events you created or accepted.",how:"Delete events in the calendar."},
  files:{n:"Files you stored",o:"Provided",v:"Medium",d:"you",why:"Documents you uploaded.",how:"Delete them and empty the trash."},
  inf:{n:"Interests it guessed about you",o:"Inferred",v:"Medium",d:"partly",why:"The company built these from your activity to target ads. New guesses appear as you keep using it.",how:"Remove topics in ad settings. Ask in a request for deletion and to stop profiling you."},
- infloc:{n:"Places it thinks you live or go",o:"Inferred",v:"High",d:"request",why:"Guessed from your activity and IP address. Settings rarely let you remove it.",how:"Send a deletion request that names this data."},
- off:{n:"Activity other companies sent",o:"From others",v:"High",d:"partly",why:"Other businesses sent records of your visits and purchases. They keep their own copy.",how:"Clear it and turn off future activity in settings. Send each company its own request."},
+ infloc:{n:"Places it thinks you live or go",o:"Inferred",v:"Medium",d:"request",why:"Guessed from your activity and IP address. Settings rarely let you remove it.",how:"Send a deletion request that names this data."},
+ off:{n:"Activity other companies sent",o:"From others",v:"Medium",d:"partly",why:"Other businesses sent records of your visits and purchases. They keep their own copy.",how:"Clear it and turn off future activity in settings. Send each company its own request."},
  adv:{n:"Advertisers that have your information",o:"From others",v:"Medium",d:"ask",why:"These advertisers uploaded a list with your details to target you. The platform cannot delete their list.",how:"Send each advertiser a deletion request."},
  other:{n:"Other data",o:"Unsorted",v:"Low",d:"check",why:"Data Trail could not sort these files.",how:"Look at the file names, or ask the company in an access request."}
 };
 const DL={you:['You can delete','m'],partly:['Partly',''],request:['Needs a request','k'],hard:['Hard to delete','k'],ask:['Ask each company','k'],check:['Check','']};
 const ORI=[['Provided','You gave it directly'],['Observed','Recorded from what you did'],['Inferred','Guessed about you'],['From others','Came from other companies']];
 const SV={High:3,Medium:2,Low:1};
+/* Pieces of data: a label for each field inside a file. High follows the legal lists. */
+const LAW_BOTH="Canada's privacy commissioner and California's privacy law both treat this as sensitive.";
+const ELS={
+ msgtext:{n:'Message text',g:'Communications',v:'High',law:"California's privacy law lists the contents of your mail, email and text messages as sensitive."},
+ health:{n:'Health information',g:'Sensitive categories',v:'High',law:LAW_BOTH},
+ financial:{n:'Card or bank account numbers',g:'Money',v:'High',law:"Canada's privacy commissioner lists financial data as sensitive, and California lists financial account details."},
+ govid:{n:'Government ID numbers',g:'Identity',v:'High',law:"California's privacy law lists government ID numbers, like a social security, passport or driver's licence number, as sensitive."},
+ credentials:{n:'Passwords and security answers',g:'Identity',v:'High',law:"California's privacy law lists account log-in details with a password as sensitive."},
+ preciseloc:{n:'Precise location',g:'Location',v:'High',law:"California's privacy law lists precise geolocation as sensitive."},
+ beliefs:{n:'Religious or philosophical beliefs',g:'Sensitive categories',v:'High',law:LAW_BOTH},
+ politics:{n:'Political opinions',g:'Sensitive categories',v:'High',law:"Canada's privacy commissioner lists political opinions as sensitive."},
+ ethnic:{n:'Racial or ethnic origin',g:'Sensitive categories',v:'High',law:LAW_BOTH},
+ sexual:{n:'Sex life or sexual orientation',g:'Sensitive categories',v:'High',law:LAW_BOTH},
+ biometric:{n:'Biometric data',g:'Sensitive categories',v:'High',law:LAW_BOTH},
+ immigration:{n:'Citizenship or immigration status',g:'Sensitive categories',v:'High',law:"California's privacy law lists citizenship and immigration status as sensitive."},
+ union:{n:'Union membership',g:'Sensitive categories',v:'High',law:"California's privacy law lists union membership as sensitive."},
+ senstopic:{n:'Clues to sensitive topics',g:'Sensitive categories',v:'High',law:"Canada's privacy commissioner says categories built from sensitive information must be judged as sensitive too."},
+ name:{n:'Your name',no:"Other people's names",g:'Identity',v:'Medium',why:'Identifies you.'},
+ username:{n:'Usernames and handles',no:"Other people's usernames",g:'Identity',v:'Medium',why:'Links your accounts and activity to you.'},
+ birthdate:{n:'Birth date',no:"Other people's birth dates",g:'Identity',v:'Medium',why:'Often used to confirm who you are. With your name, it helps identity thieves.'},
+ email:{n:'Email addresses',no:"Other people's email addresses",g:'Contact',v:'Medium',why:'Lets companies contact you and match you across services.'},
+ phone:{n:'Phone numbers',no:"Other people's phone numbers",g:'Contact',v:'Medium',why:'Lets companies contact you and match you across services.'},
+ address:{n:'Street address',no:"Other people's addresses",g:'Contact',v:'Medium',why:'Shows where you can be found.'},
+ postal:{n:'Postal or ZIP code',g:'Location',v:'Medium',why:'Narrows down where you live.'},
+ city:{n:'City or region',g:'Location',v:'Medium',why:'Shows the area you live in or visit.'},
+ age:{n:'Age or age range',g:'Demographics',v:'Medium',why:'Used to sort you into ad audiences.'},
+ gender:{n:'Gender',g:'Demographics',v:'Medium',why:'Used to sort you into ad audiences.'},
+ ip:{n:'IP addresses',g:'Online identifiers',v:'Medium',why:'Can show your rough location and link your activity across sites.'},
+ device:{n:'Devices and browsers',g:'Online identifiers',v:'Medium',why:'Can link your activity across sites and apps.'},
+ work:{n:'Jobs and employers',no:"Other people's jobs and employers",g:'Work and education',v:'Medium',why:'Reveals where you work and your career history.'},
+ school:{n:'Schools and degrees',g:'Work and education',v:'Medium',why:'Reveals your education history.'},
+ searchq:{n:'Search terms',g:'Activity',v:'Medium',why:'Searches can reveal plans, worries and interests.'},
+ pages:{n:'Pages and links you opened',g:'Activity',v:'Medium',why:'Shows what you read and looked into.'},
+ watched:{n:'Things you watched or listened to',g:'Activity',v:'Medium',why:'Shows your tastes and habits.'},
+ purchases:{n:'Purchases and shopping',g:'Money',v:'Medium',why:'Shows what you buy and can hint at your finances.'},
+ guesses:{n:'Traits and interests it guessed',g:'Guessed about you',v:'Medium',why:'The company built these from your activity, mostly to target ads.'},
+ offsite:{n:'Activity other companies sent',g:'From other companies',v:'Medium',why:'Records of what you did on other companies\' sites and apps.'},
+ advlist:{n:'Advertisers that uploaded your details',g:'From other companies',v:'Medium',why:'Each of these companies holds its own list with your details.'},
+ photos:{n:'Photos and videos',g:'Content',v:'Medium',why:'Can show your face, places and people you know.'},
+ voice:{n:'Voice recordings',g:'Content',v:'Medium',why:'Your voice and what you said.'},
+ events:{n:'Calendar events',g:'Activity',v:'Medium',why:'Shows where you go and who you meet.'},
+ causes:{n:'Causes you care about',g:'Activity',v:'Medium',why:'Causes can hint at beliefs. Data Trail flags the ones that touch a sensitive topic.'},
+ posttext:{n:'Posts, comments and profile text',g:'Content',v:'Low',why:'Text you chose to share.'},
+ likes:{n:'Likes, saves and reactions',g:'Activity',v:'Low',why:'Low risk on its own, but adds to your profile.'},
+ adsseen:{n:'Ads you saw or clicked',g:'Activity',v:'Low',why:'Low risk on its own, but adds to your ad profile.'},
+ skills:{n:'Skills',g:'Work and education',v:'Low',why:'Low risk on its own.'},
+ language:{n:'Languages',g:'Demographics',v:'Low',why:'Low risk on its own.'},
+ unlabelled:{n:'Unlabelled fields',g:'Unlabelled',v:'Low',why:'Data Trail could not name these fields. Check them yourself.'},
+ unread:{n:'Files Data Trail could not read',g:'Unlabelled',v:'Low',why:'Usually HTML or very large files. Ask the company for JSON format to see more.'}
+};
+const GROUPS=['Sensitive categories','Communications','Identity','Money','Location','Contact','Online identifiers','Guessed about you','From other companies','Demographics','Work and education','Activity','Content','Unlabelled'];
+const ABOUT={you:'About you',others:'About other people',both:'About you and others'};
+const TOPICS=[
+ ['health',/\b(health|medical|medicine|pharma\w*|clinics?|hospitals?|dental|dentists?|therap\w*|pregnan\w*|fertility|diabet\w*|cancer|mental health|depression|anxiety|allerg\w*|disabilit\w*|weight loss)\b/i],
+ ['financial situation',/\b(debts?|loans?|payday|bankrupt\w*|credit (score|repair)|mortgages?|collections agency)\b/i],
+ ['religion',/\b(relig\w*|islam\w*|muslims?|christian\w*|church\w*|catholic\w*|jewish|judaism|hindu\w*|sikh\w*|buddh\w*|mosques?|synagogues?|faith|bible|quran|spiritual\w*)\b/i],
+ ['politics',/\b(politic\w*|elections?|liberal party|conservative party|ndp|democrat\w*|republican\w*|activis\w*|civil rights|human rights)\b/i],
+ ['sexual orientation',/\b(lgbt\w*|gay|lesbian|bisexual|queer|transgender)\b/i],
+ ['ethnic origin',/\b(ethnic\w*|racial|indigenous|first nations)\b/i],
+ ['union membership',/\b(labou?r unions?|trade unions?)\b/i],
+ ['immigration status',/\b(immigra\w*|visas?|citizenship|refugees?|permanent residen\w*)\b/i]
+];
+const ORGT=[['health',/pharm|clinic|hospital|health|medical|dental|therap|wellness/i],['financial situation',/bank|credit union|savings|lend|loan|financ|mortgage/i],['religion',/church|mosque|synagogue|temple|parish|ministr/i]];
+const KD={inf:'guesses',infloc:'city',adv:'advlist',off:'offsite',adsseen:'adsseen',search:'searchq',watch:'watched',browse:'pages',buy:'purchases',likes:'likes',conn:'username',posts:'posttext',msg:'msgtext',mail:'msgtext',loc:'city',voice:'voice',health:'health',cal:'events'};
+const INFK=new Set(['inf','infloc','adv','off']);
+const NAMEK=new Set(['profile','contacts','conn','msg','mail','other']);
+const MAINF=/^(title|name|value|text|content|query|subtitle|description|source|company|advertiser name|advertiser|product name|merchant name|search|website title|interest|interests|inference|category|author|event|summary|topic|string)$/;
+const SKIPF=/^(time|timestamp|timestamp ms|creation timestamp|creation date|date|created|created at|created on|updated|updated on|modified|connected on|started on|finished on|start date|end date|login date|id|uri|url|urls|href|link|links|type|count|confirmed|primary|verified|status|extension|media owner|products|time zone|timezone|login type|(is|has) .*)$/;
+const HIGHF=[
+ [/password|security question|security answer|passcode|\bpin\b/,'credentials'],
+ [/card number|credit card|debit card|card ending|last 4|\biban\b|account number|routing|bank account|payment method|transit number/,'financial'],
+ [/social insurance|\bsin\b|\bssn\b|social security|passport|driver s licen|drivers licen|licence number|license number|national id|government id|health card/,'govid'],
+ [/religio|faith/,'beliefs'],[/politic/,'politics'],[/ethnic|\brace\b|racial/,'ethnic'],
+ [/sexual|orientation|interested in/,'sexual'],
+ [/health|medical|diagnos|medication|blood type|disabilit|allerg/,'health'],
+ [/biometric|face ?print|voice ?print|fingerprint|face template/,'biometric'],
+ [/citizenship|immigration|visa status|nationality/,'immigration'],[/\bunion\b/,'union']
+];
+function luhn(s){const d=s.replace(/\D/g,'');let sum=0,alt=false;for(let i=d.length-1;i>=0;i--){let n=+d[i];if(alt){n*=2;if(n>9)n-=9}sum+=n;alt=!alt}return d.length>0&&sum%10===0}
+const DET=[
+ ['email',s=>/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(s)],
+ ['preciseloc',s=>/-?\d{1,2}\.\d{4,}\s*,\s*-?\d{1,3}\.\d{4,}/.test(s)],
+ ['financial',s=>{const m=s.match(/\b[3-6](?:[ -]?\d){12,18}\b/);return !!m&&luhn(m[0])}],
+ ['govid',s=>{const m=s.match(/\b\d{3}[ -]\d{3}[ -]\d{3}\b/);return !!m&&luhn(m[0])}],
+ ['phone',s=>/(?:\+?1[\s.-]?)?\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/.test(s)],
+ ['ip',s=>/\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/.test(s)],
+ ['postal',s=>/\b[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z][ -]?\d[ABCEGHJ-NPRSTV-Z]\d\b/i.test(s)]
+];
+const VALID={email:s=>/@/.test(s),phone:s=>(s.match(/\d/g)||[]).length>=7,ip:s=>/\d+\.\d+\.\d+\.\d+|:[0-9a-f]*:/i.test(s),postal:s=>/\d/.test(s),birthdate:s=>/\d/.test(s),age:s=>/\d/.test(s),financial:s=>/\d{4}/.test(s),govid:s=>/\d{3}/.test(s)};
+const JUNK=/^(true|false|yes|no|null|none|n\/a|-|0|unknown|not set)$/i;
+const CONT=/^(value|vec|values|string_map_data|string_list_data|media_map_data|label_values|dict|data|entries|items|list)$/i;
+const SKIPK=/^(href|uri|timestamp|timestamp_ms|creation_timestamp|\w*_timestamp|time|id|fbid|uuid|url|link|type|\w*_at|details|subtitles|locationinfos|products|activitycontrols|header)$/i;
+const NUMEL=new Set(['preciseloc','age','phone','postal','financial','govid']);
+function aboutOf(kind,el){if(kind==='contacts'||kind==='conn')return 'others';if(kind==='msg'||kind==='mail')return ['name','username','email','phone'].includes(el)?'others':'both';return 'you'}
+function fieldElement(kind,p,f){
+ const n=String(f||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ if(!n)return KD[kind]||null;
+ if(SKIPF.test(n))return 'skip';
+ if(INFK.has(kind)&&/^(category|description|type of inference|type)$/.test(n))return 'skip';
+ for(const [rx,el] of HIGHF)if(rx.test(n))return el;
+ if(/^(lat|latitude|latitude e7|latitudee7)$|latitude longitude|coordinates|\bgps\b/.test(n))return 'preciseloc';
+ if(/^(lng|lon|long|longitude|longitude e7|longitudee7)$/.test(n))return 'skip';
+ if(/\bip\b|ip address/.test(n))return 'ip';
+ if(/e ?mail/.test(n))return 'email';
+ if(/phone|mobile number|telephone|^tel$|^number$/.test(n))return 'phone';
+ if(/birth|^dob$|^bday$/.test(n))return 'birthdate';
+ if(/zip|postal/.test(n))return 'postal';
+ if(/street|^address$|home address|mailing address|address line|^adr$/.test(n))return 'address';
+ if(/user agent|device|browser|operating system|^os$|app version|^platform$|^make$|^model( id)?$/.test(n))return 'device';
+ if(/gender|^sex$/.test(n))return 'gender';
+ if(/(^| )age( range)?$|^member age/.test(n))return 'age';
+ if(/city|region|country|geo location|^location$|hometown|^state$|province|locations? of interest|based in/.test(n))return 'city';
+ if(/school|degree|field of study|university|college|education/.test(n))return 'school';
+ if(/^(company|company name|companies|employer|organization|organisation|position|job title|headline|industry)$/.test(n)&&(kind==='profile'||kind==='conn'||kind==='other'))return 'work';
+ if(/^title$/.test(n)&&/position|job|experience/.test(p))return 'work';
+ if(/skill/.test(n)||(/^name$/.test(n)&&/skill/.test(p)))return 'skills';
+ if(/language|proficiency/.test(n)||(/^name$/.test(n)&&/language/.test(p)))return 'language';
+ if(/cause/.test(n)||(/^name$/.test(n)&&/cause/.test(p)))return 'causes';
+ if((kind==='msg'||kind==='mail')&&/^(content|text|body|message|subject|full text|message text)$/.test(n))return 'msgtext';
+ if(/^(first name|last name|middle name|maiden name|full name|display name|account display name|given name|family name|sender name|sender|participants?|name|author name|from|to|recipients?|fn|n)$/.test(n)){if(NAMEK.has(kind))return 'name';return KD[kind]||null}
+ if(/user ?name|screen name|handle|instant messenger/.test(n))return NAMEK.has(kind)?'username':(KD[kind]||null);
+ if(/comment|caption|full text|^text$|share commentary|^post$|^summary$/.test(n)&&['posts','likes','profile','other'].includes(kind))return 'posttext';
+ if(/search|query/.test(n))return 'searchq';
+ if(MAINF.test(n)&&KD[kind])return KD[kind];
+ if(INFK.has(kind)&&KD[kind])return KD[kind];
+ return null;
+}
+function showVal(el,s){s=String(s).trim();if(!s)return '';if(el==='financial'||el==='govid'||el==='credentials')return '•••• '+s.replace(/[\s-]/g,'').slice(-4);if(el==='msgtext'||el==='posttext')return s.length>70?s.slice(0,67)+'…':s;return s.length>80?s.slice(0,77)+'…':s}
+function addEl(src,el,kind,p,s,tag,noCount){
+ const about=aboutOf(kind,el),o=(CAT[kind]||CAT.other).o,key=el+'|'+about+'|'+o;
+ const e=src.els[key]||(src.els[key]={el,about,o,count:0,files:[],kinds:[],ex:[],tags:[]});
+ if(!noCount)e.count++;
+ if(e.files.length<6&&!e.files.includes(p))e.files.push(p);
+ if(!e.kinds.includes(kind))e.kinds.push(kind);
+ if(s&&e.ex.length<8){const v=showVal(el,s);if(v&&!e.ex.includes(v))e.ex.push(v)}
+ if(tag&&!e.tags.includes(tag))e.tags.push(tag);
+}
+function noteUnlabelled(src,kind,p,field){const f=String(field||'').trim();if(!f||/^\d+$/.test(f)||f.length>60)return;const e=src.els['unlabelled|you|'+(CAT[kind]||CAT.other).o];if(e&&e.ex.includes(f))return;addEl(src,'unlabelled',kind,p,f)}
+function leaf(src,kind,p,field,val,colEl){
+ if(val==null||typeof val==='boolean')return;
+ const s=typeof val==='string'?fixMeta(val).trim():(typeof val==='number'?String(val):'');
+ if(!s||JUNK.test(s))return;
+ let el=colEl!==undefined?colEl:fieldElement(kind,p,field);
+ if(el==='skip')return;
+ if(typeof val==='number'&&!NUMEL.has(el))return;
+ if(el&&VALID[el]&&!VALID[el](s))el=null;
+ if(!el){
+  if(typeof val==='number')return;
+  for(const [k,f] of DET)if(f(s)){el=k;break}
+  if(!el){if(kind==='profile'||kind==='other')noteUnlabelled(src,kind,p,field);return}
+ }
+ addEl(src,el,kind,p,s);
+ if(el==='guesses'||el==='causes'||(el==='city'&&INFK.has(kind))){for(const [lab,rx] of TOPICS)if(rx.test(s)){addEl(src,'senstopic',kind,p,`${s} (${lab})`,lab);break}}
+ if(el==='offsite'){for(const [lab,rx] of ORGT)if(rx.test(s)){addEl(src,'senstopic',kind,p,`${s} (${lab})`,lab);break}}
+}
+function scanJSON(src,kind,p,j){
+ let budget=300000;
+ (function walk(x,field){
+  if(--budget<0||x==null)return;
+  if(typeof x!=='object'){leaf(src,kind,p,field,x);return}
+  if(Array.isArray(x)){for(const y of x){walk(y,field);if(budget<0)return}return}
+  const lab=typeof x.label==='string'&&x.label.trim()?x.label:'';
+  for(const [k,y] of Object.entries(x)){
+   if(k==='label'&&lab)continue;
+   if(SKIPK.test(k))continue;
+   walk(y,CONT.test(k)?(lab||field):k);
+   if(budget<0)return;
+  }
+ })(j,'');
+}
+function parseCSV(t,max){const rows=[];let row=[],f='',q=false;const n=t.length;for(let i=0;i<n;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);f='';rows.push(row);row=[];if(rows.length>=max)return rows}else f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows}
+function scanCSV(src,kind,p,text,k){
+ const rows=parseCSV(text,25000);
+ const full=r=>r.some(c=>c.trim());let h=0;while(h<rows.length&&!full(rows[h]))h++;
+ if(h<rows.length&&/^notes/i.test((rows[h][0]||'').trim())){h++;while(h<rows.length&&full(rows[h]))h++;while(h<rows.length&&!full(rows[h]))h++}
+ if(h>=rows.length)return;
+ const head=rows[h].map(c=>c.trim()),data=rows.slice(h+1).filter(r=>r.some(c=>c.trim()));
+ k.items+=data.length;
+ const cols=head.map(f=>fieldElement(kind,p,f)),lim=Math.min(data.length,5000);
+ for(let i=0;i<lim;i++){const r=data[i];for(let c=0;c<head.length;c++){const v=r[c];if(v==null||!String(v).trim())continue;if(cols[c]===null&&i>=400)continue;leaf(src,kind,p,head[c],v,cols[c])}}
+ for(const r of data.slice(0,6)){const x=(r[0]||'').trim();if(x&&k.ex.length<8&&!k.ex.includes(x))k.ex.push(x)}
+}
+function scanCard(src,kind,p,text,ext){
+ const map=ext==='vcf'?{FN:'name',EMAIL:'email',TEL:'phone',ADR:'address',BDAY:'birthdate',ORG:'work',TITLE:'work'}:{SUMMARY:'events',LOCATION:'city'};
+ const rx=ext==='vcf'?/^(FN|EMAIL|TEL|ADR|BDAY|ORG|TITLE)[^:]*:(.+)$/gim:/^(SUMMARY|LOCATION)[^:]*:(.+)$/gim;
+ for(const m of text.matchAll(rx)){const v=m[2].trim().replace(/;+/g,' ').trim();if(v)leaf(src,kind,p,m[1],v,map[m[1].toUpperCase()])}
+}
+
 const LAWS={pipeda:{n:'Canada (PIPEDA)',days:30,auth:'the Office of the Privacy Commissioner of Canada',url:'https://www.priv.gc.ca/en/report-a-concern/'},gdpr:{n:'EU or UK (GDPR)',days:30,auth:"your country's data protection authority",url:''},ccpa:{n:'California (CCPA)',days:45,auth:'the California Privacy Protection Agency',url:'https://cppa.ca.gov/webapplications/complaint'}};
 const QT={access:'Get a copy',delete:'Delete',optout:'Stop sharing',correct:'Correct'};
 const SAMPLE='Cedar & Pine Outfitters (sample company)';
@@ -555,19 +753,19 @@ const RX=[
  ['msg',/message|inbox|chat|conversation|(^|\/)direct|(^|\/|_)dms?(\/|_|\.)/],
  ['contacts',/contact|address_book|phonebook|\.vcf$/],
  ['loc',/location|places|timeline|semantic|(^|\/|_)geo|check_?in/],
- ['login',/login|logout|log_in|session|device|ip_address|security|account_activity|authoriz|password|two_factor|sign_?in|account_history|account_status/],
+ ['login',/login|logout|log_in|session|device|ip_address|security|account_activity|authoriz|password|two_factor|sign_?in|account_history|account_status|mobile_app/],
  ['search',/search/],
  ['buy',/purchase|order|payment|transaction|billing|wallet|subscription|receipt|invoice|shopping|(^|\/|_)pay(\/|_|ments?)/],
- ['watch',/watch|viewed|played|playback|listen|streaming|podcast|video_browsing|youtube|music/],
+ ['watch',/watch|viewed|played|playback|listen|streaming|podcast|video_browsing|youtube|music|learning/],
  ['voice',/voice|audio|recording|assistant/],
  ['health',/(^|\/)fit\/|google_fit|fitbit|health|heart_rate|sleep|steps|workout/],
- ['profile',/email_?address|phone_?number|registration|positions|education|skills|certification|personal_information|profile|account_information|personal_info|about_you|user_info|(^|\/)account|settings|personal/],
+ ['profile',/email_?address|phone_?number|registration|positions|education|skills|certification|cause|honor|project|publication|patent|volunteer|course|test_score|recommendation|job_app|saved_job|(^|\/)jobs\/|language|personal_information|profile|account_information|personal_info|about_you|user_info|(^|\/)account|settings|personal/],
  ['mail',/mail|\.mbox$/],
- ['cal',/calendar|\.ics$/],
+ ['cal',/calendar|(^|\/)events|\.ics$/],
  ['browse',/browser|chrome|browsing|history|bookmark|link_history|websites?_visited/],
  ['likes',/comment|like|reaction|saved|favou?rite|vote/],
- ['conn',/follow|friend|connection|subscriber|blocked|close_friends|relationships/],
- ['posts',/post|media|photo|video|stor(y|ies)|reel|content|upload|tweet|memories|album|\.(jpe?g|png|heic|gif|mp4|mov|webp|webm)$/],
+ ['conn',/follow|friend|connection|subscriber|blocked|close_friends|relationships|invitation|endorsement/],
+ ['posts',/post|media|photo|video|stor(y|ies)|reel|content|upload|tweet|share|memories|album|\.(jpe?g|png|heic|gif|mp4|mov|webp|webm)$/],
  ['files',/drive|docs|document|(^|\/)files?\//]
 ];
 const classify=p=>{for(const [k,rx] of RX)if(rx.test(p))return k;return 'other'};
@@ -586,17 +784,17 @@ function take(src,p,size,ext,text){
   let j;try{j=JSON.parse(ext==='js'?text.replace(/^[^=\[{]*=\s*/,''):text)}catch(e){return false}
   if(/user_data/.test(p)&&j&&typeof j==='object'&&!Array.isArray(j)){
    let any=false;
-   for(const [a,v] of Object.entries(j))if(v&&typeof v==='object'&&!Array.isArray(v))for(const [b,w] of Object.entries(v)){feed(put(src,`${p}/${norm(a)}/${norm(b)}`,0,false),w);any=true}
+   for(const [a,v] of Object.entries(j))if(v&&typeof v==='object'&&!Array.isArray(v))for(const [b,w] of Object.entries(v)){const vp=`${p}/${norm(a)}/${norm(b)}`,k=put(src,vp,0,false);feed(k,w);scanJSON(src,k.cat,vp,w);any=true}
    if(any)return true;
   }
-  feed(put(src,p,size),j);return true;
+  const k=put(src,p,size);feed(k,j);scanJSON(src,k.cat,p,j);return true;
  }
- if(ext==='csv'){const rows=text.split(/\r?\n/).filter(l=>l.trim());const k=put(src,p,size);k.items+=Math.max(0,rows.length-1);for(const l of rows.slice(1,7)){const x=l.split(',')[0].replace(/^"|"$/g,'').trim();if(x&&k.ex.length<8&&!k.ex.includes(x))k.ex.push(x)}return true}
- if(ext==='vcf'||ext==='ics'){const k=put(src,p,size);k.items+=(text.match(ext==='vcf'?/BEGIN:VCARD/gi:/BEGIN:VEVENT/gi)||[]).length;for(const m of text.matchAll(ext==='vcf'?/^FN[^:]*:(.+)$/gim:/^SUMMARY[^:]*:(.+)$/gim)){if(k.ex.length>=8)break;k.ex.push(m[1].trim().slice(0,90))}return true}
+ if(ext==='csv'){const k=put(src,p,size);scanCSV(src,k.cat,p,text,k);return true}
+ if(ext==='vcf'||ext==='ics'){const k=put(src,p,size);k.items+=(text.match(ext==='vcf'?/BEGIN:VCARD/gi:/BEGIN:VEVENT/gi)||[]).length;for(const m of text.matchAll(ext==='vcf'?/^FN[^:]*:(.+)$/gim:/^SUMMARY[^:]*:(.+)$/gim)){if(k.ex.length>=8)break;k.ex.push(m[1].trim().slice(0,90))}scanCard(src,k.cat,p,text,ext);return true}
  return false;
 }
 async function analyze(name,ents,sample){
- const src={id:'s'+(++P.n),name,plat:detect(name,ents),files:0,bytes:0,kinds:{},sample:!!sample};
+ const src={id:'s'+(++P.n),name,plat:detect(name,ents),files:0,bytes:0,kinds:{},els:{},sample:!!sample};
  let readB=0,t=performance.now(),i=0;
  for(const en of ents){
   i++;
@@ -609,7 +807,10 @@ async function analyze(name,ents,sample){
    let text=null;try{text=await en.read();readB+=en.size}catch(e){}
    if(text!=null)done=take(src,p,en.size,ext,text);
   }
-  if(!done)put(src,p,en.size).unk++;
+  if(!done){const k=put(src,p,en.size);k.unk++;const fn=fname(p);
+   if(/\.(jpe?g|png|heic|gif|mp4|mov|webp|webm)$/.test(p))addEl(src,'photos',k.cat,p,null);
+   else if(/\.(m4a|mp3|wav|opus|aac)$/.test(p))addEl(src,'voice',k.cat,p,null);
+   else{const ue={loc:'preciseloc',msg:'msgtext',mail:'msgtext',health:'health'}[k.cat];if(ue)addEl(src,ue,k.cat,p,fn+' (not read)',null,true);addEl(src,'unread',k.cat,p,fn)}}
  }
  P.sources.push(src);
 }
@@ -671,10 +872,10 @@ function sampleEntries(){
  const smd=o=>({string_map_data:Object.fromEntries(Object.entries(o).map(([k,v])=>[k,{href:'',value:v,timestamp:0}]))});
  const ADV=['Northline Fitness','Harbourview Realty','Maple Crest Insurance','Peakline Travel','Coastal Grocers','Brightpath Learning','Summit Auto Sales','Lumen Telecom','Riverbend Pharmacy'];
  const OFF=['Coastal Grocers','Peakline Travel','Harbourview Realty','Cedar & Pine Outfitters','Brightpath Learning','Lumen Telecom','Riverbend Pharmacy','Quickcart Delivery','Summit Auto Sales','Northline Fitness','Tidewater Savings'];
- const TOP=['Hiking','Coffee','Real estate','Personal finance','Running','Camping gear','Travel','Fitness','Photography','Cars','Cooking','Basketball','Smartphones','Home decor','Job search','Online courses','Mortgages','Insurance'];
+ const TOP=['Hiking','Coffee','Real estate','Personal finance','Running','Camping gear','Travel','Fitness','Photography','Cars','Cooking','Basketball','Smartphones','Home decor','Job search','Online courses','Mortgages','Insurance','Allergy relief'];
  const arr=(n,f)=>Array.from({length:n},(_,i)=>f(i));
  const F={
-  'personal_information/personal_information/personal_information.json':{profile_user:[smd({'Email':'alex.rivera@example.com','Phone Confirmed':'False','Username':'alex.rivera.sample','Name':'Alex Rivera','Date of birth':'1999-04-18'})]},
+  'personal_information/personal_information/personal_information.json':{profile_user:[smd({'Email':'alex.rivera@example.com','Phone Confirmed':'False','Username':'alex.rivera.sample','Name':'Alex Rivera','Gender':'Prefer not to say','Date of birth':'1999-04-18'})]},
   'personal_information/information_about_you/locations_of_interest.json':{label_values:[{label:'Locations of interest',vec:['Burnaby','Vancouver','Whistler','Richmond'].map(v=>({value:v}))}]},
   'personal_information/information_about_you/account_based_in.json':{inferred_data_primary_location:[smd({'City Name':'Burnaby, British Columbia'})]},
   'your_instagram_activity/likes/liked_posts.json':{likes_media_likes:arr(236,i=>({title:pick(users,i),string_list_data:[{href:'https://www.instagram.com/p/sample'+i,value:'',timestamp:ts(i)}]}))},
@@ -750,26 +951,6 @@ function todo(R){
  return t;
 }
 
-function vOverview(){
- const R=rows();
- if(!R.length)return `<div class="head"><div><h2>Where your data went</h2><p>Open the data export a company gives you. Data Trail sorts every part of it by where it came from, who holds it, how sensitive it is and whether you can delete it.</p></div></div>${dropZone(false)}${guides()}`;
- const items=R.reduce((a,r)=>a+r.total,0),plats=[...new Set(R.map(r=>r.plat))],high=R.filter(r=>r.c.v==='High').length;
- const others=new Set([...namesOf(R,'adv'),...namesOf(R,'off')].map(x=>x[0])).size;
- const title=plats.length===1?`${esc(plats[0])} holds ${fmt(items)} pieces of data about you`:`${plats.length} companies hold ${fmt(items)} pieces of data about you`;
- const ob=ORI.map(([o,ex])=>{const rr=R.filter(r=>r.c.o===o);return [o,ex,rr.reduce((a,r)=>a+r.total,0),rr.length]});
- const omx=Math.max(1,...ob.map(x=>x[2]));
- const dc=Object.keys(DL).map(k=>[DL[k][0],R.filter(r=>r.c.d===k).length]).filter(x=>x[1]);
- const td=todo(R);
- return `<div class="head"><div><h2>${title}</h2><p class="mute">${R.length} kinds of data${others?`, and ${others} other companies are involved`:''}. ${P.sources.some(s=>s.sample)?'This includes a sample export for a fictional person.':''}</p></div></div>
- <section class="strip"><div><b class="big">${fmt(items)}</b><span>pieces of data</span></div><div><b class="big">${R.length}</b><span>kinds of data</span></div><div><b class="big">${high}</b><span>high-sensitivity kinds</span></div><div><b class="big">${others}</b><span>other companies involved</span></div></section>
- <section class="half"><div><h3>Where it came from</h3>${ob.map(([o,ex,n,k])=>`<div class="bar"><span>${o}<small>${ex}, ${k} kind${k===1?'':'s'}</small></span><div class="track"><i style="width:${n/omx*100}%"></i></div><b>${fmt(n)}</b></div>`).join('')}</div>
- <div><h3>Can you delete it?</h3>${bars(dc)}<p class="fine" style="margin-top:8px">Counted by kind of data.</p></div></section>
- ${td.length?`<section class="sec"><h3>What to do first</h3><div class="todo">${td.map(([h,p,a])=>`<div><div><h4>${h}</h4><p class="mute s">${p}</p></div><div>${a}</div></div>`).join('')}</div></section>`:''}
- <section class="sec"><h3>Loaded exports</h3><div class="loaded">${P.sources.map(s=>`<div><div><b>${esc(s.name)}</b><span class="src">${fmt(s.files)} files, ${kb(s.bytes)}</span></div><label for="pl-${s.id}">Company<input id="pl-${s.id}" data-plat-src="${s.id}" value="${esc(s.plat)}"></label><div>${btn('removeSrc','Remove',`data-s="${s.id}"`,'b sm alt')}</div></div>`).join('')}</div>
- <div class="row">${btn('clearExports','Clear all exports','','b sm alt')}</div></section>
- <section class="sec">${dropZone(true)}</section>`;
-}
-
 function invRows(){
  const f=U.f,q=f.q.trim().toLowerCase();
  const R=rows().filter(r=>(!f.o||r.c.o===f.o)&&(!f.v||r.c.v===f.v)&&(!f.d||r.c.d===f.d)&&(!q||(r.c.n+' '+r.plat+' '+r.ex.join(' ')).toLowerCase().includes(q))).sort((a,b)=>SV[b.c.v]-SV[a.c.v]||b.total-a.total);
@@ -779,21 +960,79 @@ function invRows(){
  }).join('');
 }
 function emptyP(){return `<div class="empty"><p><b>No export opened yet.</b> Open one on the overview, or try the sample.</p><div class="row"><a class="b" href="#overview">Open an export</a>${btn('sample','Try a sample export','','b alt')}</div></div>`}
+const DLR=['you','partly','request','hard','ask'];
+const fname=p=>String(p).split('/').filter(Boolean).slice(-1)[0]||String(p);
+function elRows(){
+ const m={};
+ for(const s of P.sources)for(const e of Object.values(s.els||{})){
+  const key=`${s.plat}|${e.el}|${e.about}|${e.o}`;
+  const r=m[key]||(m[key]={key,plat:s.plat,el:e.el,d:ELS[e.el],about:e.about,o:e.o,count:0,files:[],kinds:[],ex:[],tags:[]});
+  r.count+=e.count;
+  for(const f of e.files)if(r.files.length<6&&!r.files.includes(f))r.files.push(f);
+  for(const k of e.kinds)if(!r.kinds.includes(k))r.kinds.push(k);
+  for(const x of e.ex)if(r.ex.length<8&&!r.ex.includes(x))r.ex.push(x);
+  for(const t of e.tags)if(!r.tags.includes(t))r.tags.push(t);
+ }
+ return Object.values(m).map(r=>{let dk=r.kinds[0]||'other';for(const k of r.kinds){if(DLR.indexOf((CAT[k]||CAT.other).d)>DLR.indexOf((CAT[dk]||CAT.other).d))dk=k}r.dk=CAT[dk]?dk:'other';r.dl=CAT[r.dk].d;r.v=r.d.v;return r})
+  .sort((a,b)=>SV[b.v]-SV[a.v]||GROUPS.indexOf(a.d.g)-GROUPS.indexOf(b.d.g)||b.count-a.count);
+}
+function elName(r){let n=r.about==='you'?r.d.n:(r.d.no||r.d.n);if(r.o==='Inferred'&&!/guess/i.test(n))n+=' (guessed)';if(r.o==='From others'&&!['offsite','advlist'].includes(r.el))n+=' (from other companies)';return n}
+function elWhy(r){if(r.el==='senstopic')return `Points to ${r.tags.join(', ')}. ${r.d.law}`;return r.d.law||r.d.why||''}
+const elCount=r=>r.count?fmt(r.count):'File not read';
+const elFound=r=>r.count?`${fmt(r.count)} found`:'File not read';
+function hiRow(r){
+ const k=esc(r.key),[dl,dc]=DL[r.dl];
+ return `<div class="hrow"><div><h4>${esc(elName(r))}</h4><p class="s mute">${esc(r.plat)} · ${elFound(r)} · ${ABOUT[r.about]}</p><p class="s" style="margin-top:4px">${esc(elWhy(r))}</p><p class="s" style="margin-top:6px"><span class="tag ${dc}">${dl}</span> <span class="mute">${CAT[r.dk].how}</span></p></div><div class="acts">${r.ex.length?btn('exEl',U.exEl[r.key]?'Hide':'Show',`data-k="${k}"`,'b sm alt'):''}${btn('draftEl','Request',`data-k="${k}"`,'b sm alt')}</div>${U.exEl[r.key]?`<div class="exs">${r.ex.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`:''}</div>`;
+}
+function vOverview(){
+ const R=rows();
+ if(!R.length)return `<div class="head"><div><h2>Where your data went</h2><p>Open the data export a company gives you. Data Trail labels every piece of data in it: what it is, where it came from, whether it is about you or other people, how sensitive it is and whether you can delete it.</p></div></div>${dropZone(false)}${guides()}`;
+ const E=elRows(),items=R.reduce((a,r)=>a+r.total,0),plats=[...new Set(R.map(r=>r.plat))];
+ const hi=E.filter(r=>r.v==='High'),med=E.filter(r=>r.v==='Medium'),oth=E.filter(r=>r.about!=='you');
+ const others=new Set([...namesOf(R,'adv'),...namesOf(R,'off')].map(x=>x[0])).size;
+ const title=plats.length===1?`${esc(plats[0])} holds ${fmt(items)} pieces of data about you`:`${plats.length} companies hold ${fmt(items)} pieces of data about you`;
+ const td=todo(R).slice(0,3);
+ return `<div class="head"><div><h2>${title}</h2><p class="mute">Labelled into ${E.length} kinds, from ${fmt(P.sources.reduce((a,s)=>a+s.files,0))} files.${P.sources.some(s=>s.sample)?' This includes a sample export for a fictional person.':''}</p></div></div>
+ <section class="strip"><div><b class="big">${hi.length}</b><span>high-sensitivity kinds</span></div><div><b class="big">${med.length}</b><span>other personal details</span></div><div><b class="big">${oth.length}</b><span>kinds about other people</span></div><div><b class="big">${others}</b><span>other companies involved</span></div></section>
+ <section><h3 class="h3">Your high-sensitivity data</h3><p class="mute s" style="margin:0 0 12px">High means it is on Canada's or California's legal list of sensitive information, or it points to something on those lists.</p>
+ ${hi.length?`<div class="hlist">${hi.map(hiRow).join('')}</div>`:'<p class="ok">No high-sensitivity data was found in these files.</p>'}</section>
+ ${med.length?`<section class="sec"><h3 class="h3">Other personal details</h3><p class="mute s" style="margin:0 0 10px">Tap one to see where it was found.</p><div class="chips">${med.map(r=>btn('goEl',`${esc(elName(r))} <span class="cn">${elCount(r)}</span>`,`data-k="${esc(r.key)}"`,'chipb')).join('')}</div>${oth.length?`<p class="s" style="margin-top:12px">${btn('goAbout','See the data about other people','','b sm alt')}</p>`:''}</section>`:''}
+ ${td.length?`<section class="sec"><h3 class="h3">What to do first</h3><div class="todo">${td.map(([h,p,a])=>`<div><div><h4>${h}</h4><p class="mute s">${p}</p></div><div>${a}</div></div>`).join('')}</div></section>`:''}
+ <details class="sec files"><summary>Files you opened (${P.sources.length})</summary><div class="loaded">${P.sources.map(s=>`<div><div><b>${esc(s.name)}</b><span class="src">${fmt(s.files)} files, ${kb(s.bytes)}</span></div><label for="pl-${s.id}">Company<input id="pl-${s.id}" data-plat-src="${s.id}" value="${esc(s.plat)}"></label><div>${btn('removeSrc','Remove',`data-s="${s.id}"`,'b sm alt')}</div></div>`).join('')}</div>
+ <div class="row">${btn('clearExports','Clear all exports','','b sm alt')}</div><div style="margin-top:16px">${dropZone(true)}</div></details>`;
+}
+function elInvRows(){
+ const f=U.f2,q=f.q.trim().toLowerCase();
+ const E=elRows().filter(r=>(!f.v||r.v===f.v)&&(!f.g||r.d.g===f.g)&&(!f.a||r.about===f.a)&&(!f.d||r.dl===f.d)&&(!q||(elName(r)+' '+r.plat+' '+r.d.g+' '+r.files.join(' ')).toLowerCase().includes(q)));
+ if(!E.length)return `<tr><td colspan="6" data-l="">Nothing matches these filters.</td></tr>`;
+ return E.map(r=>{const k=esc(r.key),[dl,dc]=DL[r.dl];
+  return `<tr><td><b>${esc(elName(r))}</b><span class="src">${esc(r.plat)} · ${esc(r.o)} · ${ABOUT[r.about]}</span><span class="src">Found in ${esc(r.files.map(fname).join(', '))}</span></td><td>${sens(r.v)}</td><td>${elCount(r)}</td><td><span class="tag ${dc}">${dl}</span><span class="src">${CAT[r.dk].how}</span></td><td>${esc(elWhy(r))}</td><td><div class="acts">${r.ex.length?btn('exEl',U.exEl[r.key]?'Hide values':'Values',`data-k="${k}"`,'b sm alt'):''}${btn('draftEl','Request',`data-k="${k}"`,'b sm alt')}</div></td></tr>`+(U.exEl[r.key]?`<tr><td colspan="6" data-l="Values">${r.ex.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</td></tr>`:'');
+ }).join('');
+}
 function vMyData(){
  const R=rows();
- const head=`<div class="head"><div><h2>Your data, sorted</h2><p class="mute">Every kind of data in your exports, with where it came from, how sensitive it is and whether you can delete it.</p></div></div>`;
+ const head=`<div class="head"><div><h2>Your data, piece by piece</h2><p class="mute">Each piece of data in your exports, with how sensitive it is, who it is about and whether you can delete it.</p></div></div>`;
  if(!R.length)return head+emptyP();
- const o=(id,lab,list)=>`<label for="${id}">${lab}<select id="${id}" data-filter="${id.slice(2)}"><option value="">All</option>${list.map(([v,l])=>`<option value="${v}" ${U.f[id.slice(2)]===v?'selected':''}>${l}</option>`).join('')}</select></label>`;
- return head+`<div class="filters"><label for="f-q">Search<input id="f-q" data-filter="q" value="${esc(U.f.q)}" placeholder="Messages, location…" autocomplete="off"></label>${o('f-o','Origin',[...ORI.map(x=>[x[0],x[0]]),['Unsorted','Unsorted']])}${o('f-v','Sensitivity',[['High','High'],['Medium','Medium'],['Low','Low']])}${o('f-d','Can you delete it?',Object.entries(DL).map(([k,v])=>[k,v[0]]))}</div>
- <div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Origin</th><th>Sensitivity</th><th>Amount</th><th>Can you delete it?</th><th>Why and how</th><th>Act</th></tr></thead><tbody id="inv-body">${invRows()}</tbody></table></div>
- <p class="fine" style="margin-top:10px">Examples stay hidden until you open them, and never leave this device.</p>`;
+ if(U.byFile){
+  const o=(id,lab,list)=>`<label for="${id}">${lab}<select id="${id}" data-filter="${id.slice(2)}"><option value="">All</option>${list.map(([v,l])=>`<option value="${v}" ${U.f[id.slice(2)]===v?'selected':''}>${l}</option>`).join('')}</select></label>`;
+  return head+`<div class="row" style="margin:0 0 16px">${btn('byFile','Show each piece of data','','b sm alt')}</div><div class="filters"><label for="f-q">Search<input id="f-q" data-filter="q" value="${esc(U.f.q)}" placeholder="Messages, location…" autocomplete="off"></label>${o('f-o','Origin',[...ORI.map(x=>[x[0],x[0]]),['Unsorted','Unsorted']])}${o('f-v','Sensitivity',[['High','High'],['Medium','Medium'],['Low','Low']])}${o('f-d','Can you delete it?',Object.entries(DL).map(([k,v])=>[k,v[0]]))}</div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Origin</th><th>Sensitivity</th><th>Amount</th><th>Can you delete it?</th><th>Why and how</th><th>Act</th></tr></thead><tbody id="inv-body">${invRows()}</tbody></table></div>`;
+ }
+ const E=elRows(),hi=E.filter(r=>r.v==='High').length;
+ const sel=(id,lab,list)=>`<label for="${id}">${lab}<select id="${id}" data-filter2="${id.slice(3)}"><option value="">All</option>${list.map(([v,l])=>`<option value="${esc(v)}" ${U.f2[id.slice(3)]===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`;
+ const groups=GROUPS.filter(g=>E.some(r=>r.d.g===g));
+ return head+`<p class="mute" style="margin:-8px 0 14px">${E.length} kinds of data, ${hi} of them high sensitivity. Values stay hidden until you open them, and never leave this device.</p>
+ <div class="row" style="margin:0 0 16px">${btn('byFile','Group by file type instead','','b sm alt')}</div>
+ <div class="filters"><label for="f2-q">Search<input id="f2-q" data-filter2="q" value="${esc(U.f2.q)}" placeholder="Birth date, messages…" autocomplete="off"></label>${sel('f2-v','Sensitivity',[['High','High'],['Medium','Medium'],['Low','Low']])}${sel('f2-g','Group',groups.map(g=>[g,g]))}${sel('f2-a','About',Object.entries(ABOUT))}${sel('f2-d','Can you delete it?',Object.entries(DL).map(([k,v])=>[k,v[0]]))}</div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Piece of data</th><th>Sensitivity</th><th>How many</th><th>Can you delete it?</th><th>Why it matters</th><th>Act</th></tr></thead><tbody id="el-body">${elInvRows()}</tbody></table></div>`;
 }
-
 function vSources(){
  const R=rows();
  const head=`<div class="head"><div><h2>Where it came from, and who else has it</h2><p class="mute">The trail behind each company's copy of your data: what you gave, what it recorded, what it guessed, and which other companies are involved.</p></div></div>`;
  if(!R.length)return head+emptyP();
- return head+[...new Set(R.map(r=>r.plat))].map(p=>{
+ const ob=ORI.map(([o,ex])=>{const rr=R.filter(r=>r.c.o===o);return [o,ex,rr.reduce((a,r)=>a+r.total,0),rr.length]}),omx=Math.max(1,...ob.map(x=>x[2]));
+ const chart=`<section class="sec" style="margin:0 0 28px"><h3 class="h3">Where it came from, all exports</h3>${ob.map(([o,ex,n,k])=>`<div class="bar"><span>${o}<small>${ex}, ${k} kind${k===1?'':'s'}</small></span><div class="track"><i style="width:${n/omx*100}%"></i></div><b>${fmt(n)}</b></div>`).join('')}</section>`;
+ return head+chart+[...new Set(R.map(r=>r.plat))].map(p=>{
   const rs=R.filter(r=>r.plat===p),off=namesOf(rs,'off'),adv=namesOf(rs,'adv');
   const leftCol=ORI.map(([o,l])=>{const rr=rs.filter(r=>r.c.o===o);if(!rr.length)return '';const inf=o==='Inferred'?rr.flatMap(r=>r.ex).slice(0,10):[];
    return `<div><h4>${l}</h4><p><b>${fmt(rr.reduce((a,r)=>a+r.total,0))}</b> pieces</p><p class="s">${rr.map(r=>r.c.n).join(' · ')}</p>${inf.length?`<p>${inf.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</p>`:''}${o==='From others'&&off.length?`<p class="s mute">${off.length} companies sent records of what you did on their sites and apps.</p>`:''}</div>`}).join('');
@@ -914,7 +1153,7 @@ function vThisApp(){
 function vAbout(){
  return `<div class="head"><div><h2>How Data Trail works</h2><p>Two sides that talk to each other. A person finds out where their data went and asks for it back. A company's privacy team answers.</p></div></div>
  <div class="two">
- <section><h3>Personal view</h3><ul><li>Open the data export a company gives you. It is read in this browser tab, never uploaded.</li><li>Every kind of data gets labels: where it came from, who holds it, how sensitive it is, and whether you can delete it, with the reason.</li><li>See which other companies got your data, like advertisers that uploaded your contact details.</li><li>Write copy, delete, stop-sharing and correction requests under Canadian, EU or California law, and track every deadline.</li></ul>${btn('side','Open the personal view','data-s="p"','b sm alt')}</section>
+ <section><h3>Personal view</h3><ul><li>Open the data export a company gives you. It is read in this browser tab, never uploaded.</li><li>Every piece of data in a file gets its own label: what it is, where it came from, whether it is about you or other people, how sensitive it is under Canadian and California law, and whether you can delete it.</li><li>See which other companies got your data, like advertisers that uploaded your contact details.</li><li>Write copy, delete, stop-sharing and correction requests under Canadian, EU or California law, and track every deadline.</li></ul>${btn('side','Open the personal view','data-s="p"','b sm alt')}</section>
  <section><h3>Company view</h3><ul><li>A request queue with a 30-day deadline on every request.</li><li>Verify identity with a code sent only to the email on file.</li><li>Search every system, including shared copies and backups.</li><li>Decide each item with a retention rule. Keeping anything needs a reason.</li><li>Answer in plain language, then keep only the request ID, dates and counts.</li></ul>${btn('side','Open the company view','data-s="c"','b sm alt')}</section>
  </div>
  <section class="sec"><h3>Try the full loop</h3><div class="flow">
@@ -997,13 +1236,18 @@ const A={
  tryloop(){prefill({co:SAMPLE,type:'delete',name:'Grace Park',email:'grace.park@example.com',to:'privacy@cedarpine.example',det:'',user:''})},
  openBiz(b){B.sel=b.dataset.id;const r=rq(b);if(r)r.seen=true;location.hash='#queue'},
  pick(b){$(b.dataset.for)?.click()},
+ exEl(b){const k=b.dataset.k;U.exEl[k]=!U.exEl[k];const tb=$('el-body');if(tb)tb.innerHTML=elInvRows();else draw()},
+ goEl(b){const r=elRows().find(x=>x.key===b.dataset.k);if(!r)return;U.byFile=false;U.f2={q:elName(r),v:'',g:'',a:'',d:''};location.hash='#my-data'},
+ goAbout(){U.byFile=false;U.f2={q:'',v:'',g:'',a:'others',d:''};location.hash='#my-data'},
+ byFile(){U.byFile=!U.byFile;draw()},
+ draftEl(b){const r=elRows().find(x=>x.key===b.dataset.k);if(!r)return;const ex=(r.el==='senstopic'||r.el==='guesses')&&r.ex.length?` For example: ${r.ex.slice(0,6).join(', ')}.`:'';prefill({co:r.plat==='Unknown company'?'':r.plat,type:'delete',det:`${elName(r)} (${elFound(r)}) in my ${r.plat} data download.${ex}`})},
  async sample(){
   if(P.sources.some(s=>s.sample)){location.hash='#overview';return}
   P.loading=true;P.progress='Reading the sample export';if(location.hash!=='#overview')location.hash='#overview';else draw();
   await analyze('Sample Instagram export (fictional person)',sampleEntries(),true);
   P.loading=false;P.progress='';draw();
  },
- clearExports(){P.sources=[];U.ex={};draw()},
+ clearExports(){P.sources=[];U.ex={};U.exEl={};draw()},
  removeSrc(b){P.sources=P.sources.filter(s=>s.id!==b.dataset.s);draw()},
  exToggle(b){const k=b.dataset.k;U.ex[k]=!U.ex[k];$('inv-body').innerHTML=invRows()},
  draftFor(b){const r=rows().find(x=>x.key===b.dataset.k);if(r)prefill({co:r.plat,type:'delete',det:`${r.c.n} (${amount(r)}) in my ${r.plat} data download.`})},
@@ -1042,7 +1286,7 @@ const A={
  wipeReqs(){M.reqs=[];U.editing=null;draw()},
  wipeMsgs(){M.msgs=[];draw()},
  wipeBiz(){for(const q of M.reqs)if(q.sample&&q.status!=='answered'){q.status='answered';q.reply={date:TN,outcome:'The sample company was reset before it answered.'}}S.biz=seedBiz();B=S.biz;draw()},
- wipeAll(){try{localStorage.removeItem(KEY)}catch(e){}S={v:2,biz:seedBiz(),me:seedMe()};B=S.biz;M=S.me;P.sources=[];U.ex={};U.editing=null;U.reply=null;U.openQ={};U.draft=freshDraft();U.note='';U.sentBiz=null;U.noSave=true;U.wiped=true;draw()}
+ wipeAll(){try{localStorage.removeItem(KEY)}catch(e){}S={v:2,biz:seedBiz(),me:seedMe()};B=S.biz;M=S.me;P.sources=[];U.ex={};U.exEl={};U.editing=null;U.reply=null;U.openQ={};U.draft=freshDraft();U.note='';U.sentBiz=null;U.noSave=true;U.wiped=true;draw()}
 };
 const CONF=new Set(['wipeAll','wipeBiz','wipeReqs','wipeMsgs','wipeProfile','qDel']);
 
@@ -1065,7 +1309,8 @@ document.addEventListener('input',e=>{
  if(t.dataset.note){const r=B.R.find(x=>x.id===B.sel);r.note[t.dataset.note]=t.value;save();return}
  if(t.dataset.bf){const f=t.dataset.bf;U.draft[f]=t.type==='checkbox'?t.checked:t.value;if(f==='rem')M.profile.remember=t.checked;syncProfile();U.bErr='';U.note='';U.sentBiz=null;U.noSave=false;
   const pv=$('b-preview');if(pv)pv.textContent=pLetter(U.draft);if(f==='co'||f==='to'||f==='type'||f==='rem')refreshB();save();return}
- if(t.dataset.filter){U.f[t.dataset.filter]=t.value;const tb=$('inv-body');if(tb)tb.innerHTML=invRows()}
+ if(t.dataset.filter){U.f[t.dataset.filter]=t.value;const tb=$('inv-body');if(tb)tb.innerHTML=invRows();return}
+ if(t.dataset.filter2){U.f2[t.dataset.filter2]=t.value;const tb=$('el-body');if(tb)tb.innerHTML=elInvRows()}
 });
 document.addEventListener('submit',e=>{
  if(e.target.id!=='nf')return;e.preventDefault();

@@ -4,17 +4,20 @@ See where your personal data went, and get it deleted.
 
 Data Trail has two connected views in one web app:
 
-- **Personal view.** A person opens the data export a company gives them (Instagram, Facebook, Google, TikTok, LinkedIn and others). Every kind of data is sorted by where it came from, who holds it, how sensitive it is and whether it can be deleted, with the reason. The person can then write and track requests to companies.
+- **Personal view.** A person opens the data export a company gives them (Instagram, Facebook, Google, TikTok, LinkedIn and others). Every piece of data is labelled by what it is, where it came from, who it is about, how sensitive it is and whether it can be deleted, with the reason. The person can then write and track requests to companies.
 - **Company view.** The privacy team of Cedar & Pine Outfitters, a fictional store, works those requests: verify the person, find their data in every system, decide what to delete or keep, and answer within 30 days.
 
 ## Personal view
 
 - **Read an export in the browser.** Choose a ZIP file or an unzipped folder. Nothing is uploaded.
-- **Four labels on every kind of data:**
+- **A label on every piece of data.** Data Trail reads the column names and values inside each file, so it can tell your birth date from your IP address or your message text. Each piece gets:
+  - **What it is:** for example email address, birth date, message text, or a trait the company guessed
   - **Origin:** provided, observed, inferred, or from other companies
-  - **Holder:** the company, plus any advertisers or partners involved
-  - **Sensitivity:** low, medium or high
+  - **Who it is about:** you, other people (like your contacts and connections), or both
+  - **Sensitivity:** high only when it is on Canada's or California's legal list of sensitive information, or points to something on those lists
   - **Can you delete it?** You can, partly, needs a request, hard to delete, or ask each company, with the reason and how
+- **Clues to sensitive topics.** Flags guesses, causes and company names that point to health, religion, politics, money troubles and other sensitive topics.
+- **Pattern checks.** Spots emails, phone numbers, card numbers, government ID numbers, IP addresses and map coordinates by their shape, the way data loss prevention tools do, and masks card and ID numbers when shown.
 - **Where it came from.** Shows the companies that sent your activity to a platform, and the advertisers that uploaded a list with your details.
 - **Requests.** Writes copy, delete, stop-sharing and correction letters under Canada's PIPEDA, the EU and UK GDPR, or California's CCPA. Tracks each deadline and drafts a follow-up when a company is late.
 - **What this app keeps.** Lists everything the app stores on the device, with a delete button for each part and one for all of it.
@@ -42,7 +45,7 @@ No export of your own? Use **Try a sample export**. It loads a sample export for
 
 - No server and no accounts. Everything runs in the browser.
 - The page loads nothing from other websites: no fonts, scripts, trackers or analytics.
-- Exports are read in memory and never saved.
+- Exports are read in memory and never saved. Card and ID numbers are masked when shown.
 - ZIP files are read in place. Only the small data files are opened, using the browser's built-in decompression, so large exports still work.
 - Requests and messages are saved in the browser's own storage, and one click deletes all of it.
 
